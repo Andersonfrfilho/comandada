@@ -10,6 +10,7 @@ export const SDK_PATH = {
   RECIPES: '/sdk/recipes',
   STOCK: '/sdk/stock',
   COUPONS: '/sdk/coupons',
+  PURCHASES: '/sdk/purchases',
 } as const
 
 // Resposta 204 chega como `null`: não há envelope para abrir.

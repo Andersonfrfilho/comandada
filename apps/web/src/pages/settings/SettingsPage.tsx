@@ -6,6 +6,7 @@ import { useBrandingStore } from '@/stores/brandingStore'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useAuthStore } from '@/stores/authStore'
 import { api } from '@/lib/api'
+import { PURCHASES_ENABLED_QUERY_KEY } from '@/hooks/usePurchasesEnabled'
 import { STOCK_ENABLED_QUERY_KEY, useStockEnabled } from '@/hooks/useStockEnabled'
 import { Button } from '@/components/ui/Button'
 import { FiscalSettingsPage } from './FiscalSettingsPage'
@@ -132,6 +133,7 @@ export function SettingsPage() {
       )
       await queryClient.invalidateQueries({ queryKey: ['settings'] })
       await queryClient.invalidateQueries({ queryKey: STOCK_ENABLED_QUERY_KEY })
+      await queryClient.invalidateQueries({ queryKey: PURCHASES_ENABLED_QUERY_KEY })
       if (accessToken) void loadBrandingForEstablishment(accessToken)
       setSaved(true)
       setTimeout(() => setSaved(false), 3000)

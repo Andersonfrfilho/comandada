@@ -401,6 +401,24 @@ máximo de cada plataforma, CSV). **Relatórios → Avaliações iFood** (Review
 - Configurações: nome e WhatsApp do restaurante gravam em `establishments` (`ESTABLISHMENT_PROFILE_KEYS`); pedido mínimo
   é `min_order_value` (o que o bot lê). Nome digitado no pedido do painel vai em `orders.customer_name` (migration `0051`).
 
+## Compras (fornecedores e pedidos de compra)
+
+`@adatechnology/purchase-module` (schema `purchase`), ligado em `apps/api/src/infra/purchases/purchaseModule.ts`,
+rotas em `/sdk/purchases` (sem as `/service/*`), tela **Compras** (`apps/web/src/pages/purchases/`, `purchase-ui`).
+- Desligado por padrão: `purchases.enabled` em `settings` (Configurações → O que o bot aceita). Limite de aprovação em
+  `purchases.approval_threshold` (vazio = nenhum pedido pede aprovação); quem submeteu não aprova.
+- Permissão `purchases` (migration `0062`): `read` vê, `write` lança/envia/recebe, `manage` aprova. Quem tem
+  `finance:write` recebe as três; `users:manage` também `delete`. Fora de `ALL_RESOURCES` do seed para não mexer nos ids.
+- `itemRef` = id do insumo (`recipes.ingredients.id`). A chegada dá entrada no lote do estoque (`sourceKey`), vira conta
+  a pagar parcelada na categoria "Compras de insumos" (`sourceRef` `purchase-receipt:<id>`) e atualiza o custo do insumo
+  pelo **último custo de chegada** (frete rateado; unidade diferente da do insumo é pulada e registrada).
+- Baixa/reabertura da parcela no contas a pagar marca a nota (`recordPayment`, hooks em `infra/expenses/expenseModule.ts`).
+- Estoque lê de Compras o que está a caminho e os fornecedores (cadastro de fornecedor do estoque fica só leitura).
+- Envio ao fornecedor só por "copiar texto" (sem porta `dispatch`): pelo WhatsApp do restaurante o fornecedor viraria
+  conversa no atendimento e fora da janela de 24 h precisa de modelo aprovado. Sem porta `demand`: sem aba Sugestão.
+- Avisos de aprovação e de atraso vão para `audit_logs` (`purchase_approval_requested`, `purchase_order_late`); a
+  rodada de atrasos roda às 8 h no `FinanceWorker` (`scan-late-purchases`).
+
 ## Agenda (encomendas e reservas)
 
 `@adatechnology/scheduling-module` (schema `scheduling`, exige `btree_gist`), código em `apps/api/src/modules/agenda/`.
