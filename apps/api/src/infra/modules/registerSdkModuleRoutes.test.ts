@@ -1,14 +1,16 @@
 import { describe, expect, it } from 'bun:test'
 import { createCouponRoutes } from '@adatechnology/coupon-module'
+import { createPurchaseRoutes } from '@adatechnology/purchase-module'
 import { createRecipeRoutes } from '@adatechnology/recipe-module'
 import { createStockRoutes } from '@adatechnology/stock-module'
 import { createModuleFetchRouter } from '@adatechnology/module-http/fetch'
 
 import { couponModule } from '@/infra/coupons/couponModule'
+import { purchaseModule } from '@/infra/purchases/purchaseModule'
 import { recipeModule, stockModule } from '@/infra/recipes/recipeStockModules'
-import { createModuleAuthResolver } from './moduleAuthResolver'
+import { createModuleAuthResolver, mapPermissionsToScopes } from './moduleAuthResolver'
 import { COUPON_SERVICE_SCOPE, MODULE_BASE_PATH, RECIPES_DELETE_SCOPE, STOCK_DELETE_SCOPE } from './moduleScopes.constant'
-import { requireDeleteScope, selectHttpCouponRoutes } from './registerSdkModuleRoutes'
+import { requireDeleteScope, selectHttpCouponRoutes, selectHttpPurchaseRoutes } from './registerSdkModuleRoutes'
 
 const COMPANY_ID = '00000000-0000-4000-8000-00000000000a'
 
@@ -95,5 +97,37 @@ describe('rotas de apagar de ficha técnica e estoque', () => {
 
   it('existe ao menos uma rota DELETE nas fichas', () => {
     expect(targets[0]!.routes.some((route) => route.method === 'DELETE')).toBe(true)
+  })
+})
+
+describe('rotas de Compras expostas por HTTP', () => {
+  const routes = selectHttpPurchaseRoutes(createPurchaseRoutes({ module: purchaseModule }))
+
+  it('não registra as rotas de serviço', () => {
+    expect(routes.some((route) => route.path.startsWith('/service/'))).toBe(false)
+    expect(routes.map((route) => route.path)).toContain('/orders')
+  })
+
+  it('cozinha sem purchases recebe 403; purchases:manage aprova sem poder escrever', async () => {
+    expect(mapPermissionsToScopes([{ resource: 'kitchen', action: 'write' }])).not.toContain('purchase:read')
+    const managerScopes = mapPermissionsToScopes([{ resource: 'purchases', action: 'manage' }])
+    expect(managerScopes).toContain('purchase:approve')
+    expect(managerScopes).not.toContain('purchase:write')
+    expect(mapPermissionsToScopes([{ resource: 'purchases', action: 'write' }])).toEqual(['purchase:read', 'purchase:write'])
+
+    const authResolver = createModuleAuthResolver(async () => ({
+      id: 'user-1',
+      establishmentId: COMPANY_ID,
+      email: 'cozinha@example.com',
+      name: 'Cozinha',
+      role: 'cozinha',
+      permissions: [{ resource: 'kitchen', action: 'write' }],
+    }))
+    const router = createModuleFetchRouter({ routes, basePath: MODULE_BASE_PATH.PURCHASES, authResolver })
+    const response = await router.handle(
+      new Request(`http://localhost${MODULE_BASE_PATH.PURCHASES}/orders`, { headers: { authorization: 'Bearer any' } }),
+      { ip: '127.0.0.1' }
+    )
+    expect(response.status).toBe(403)
   })
 })

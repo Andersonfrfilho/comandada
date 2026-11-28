@@ -2,6 +2,7 @@ export const MODULE_BASE_PATH = {
   RECIPES: '/sdk/recipes',
   STOCK: '/sdk/stock',
   COUPONS: '/sdk/coupons',
+  PURCHASES: '/sdk/purchases',
 } as const
 
 export const RECIPES_DELETE_SCOPE = 'recipes:delete'
@@ -26,4 +27,8 @@ export const PERMISSION_SCOPE_RULES: readonly PermissionScopeRule[] = [
   // Quem lança pedido (atendente, garçom) ou fecha o caixa valida cupom no fechamento, sem gerir campanhas.
   { resource: 'orders', action: 'write', scopes: [COUPON_SERVICE_SCOPE] },
   { resource: 'cashier', action: 'write', scopes: [COUPON_SERVICE_SCOPE] },
+  // Compras: aprovar pedido acima do limite exige purchases:manage (quem submeteu não aprova o próprio).
+  { resource: 'purchases', action: 'read', scopes: ['purchase:read'] },
+  { resource: 'purchases', action: 'write', scopes: ['purchase:read', 'purchase:write'] },
+  { resource: 'purchases', action: 'manage', scopes: ['purchase:read', 'purchase:approve'] },
 ]

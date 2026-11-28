@@ -428,6 +428,13 @@
       "when": 1786039800000,
       "tag": "0061_recipe_stock_sdk",
       "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1786040400000,
+      "tag": "0062_purchases_permissions",
+      "breakpoints": true
     }
   ]
 }

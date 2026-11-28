@@ -13,7 +13,7 @@
       "dependencies": {
         "@adatechnology/coupon-contracts": "0.2.0",
         "@adatechnology/coupon-module": "0.2.0",
-        "@adatechnology/expense-module": "0.1.0",
+        "@adatechnology/expense-module": "0.2.0",
         "@adatechnology/fiscal-provider": "0.4.0",
         "@adatechnology/food99-marketplace-provider": "0.1.0",
         "@adatechnology/ifood-marketplace-provider": "0.1.0",
@@ -26,12 +26,14 @@
         "@adatechnology/object-storage-provider": "0.3.1",
         "@adatechnology/opendelivery-marketplace-provider": "0.1.0",
         "@adatechnology/payment-contracts": "0.4.0",
+        "@adatechnology/purchase-contracts": "0.1.0",
+        "@adatechnology/purchase-module": "0.1.0",
         "@adatechnology/recipe-contracts": "0.1.0",
         "@adatechnology/recipe-module": "0.1.0",
         "@adatechnology/scheduling-contracts": "0.1.0",
         "@adatechnology/scheduling-module": "0.1.1",
-        "@adatechnology/stock-contracts": "0.1.0",
-        "@adatechnology/stock-module": "0.1.0",
+        "@adatechnology/stock-contracts": "0.3.0",
+        "@adatechnology/stock-module": "0.3.0",
         "@bull-board/api": "^8.1.2",
         "@bull-board/express": "^8.1.2",
         "argon2": "^0.44.0",
@@ -103,9 +105,9 @@
 
     "@adatechnology/coupons-ui": ["@adatechnology/coupons-ui@0.2.0", "", { "dependencies": { "@adatechnology/coupon-contracts": "0.2.0", "lucide-react": "^1.21.0" }, "peerDependencies": { "react": "^18 || ^19", "react-dom": "^18 || ^19" } }, "sha512-qqpM84SA9Fkvh7Ja1kY8JqMyS1lSIZWxZCpdE16eUbLfgO3Ckc58pUE90aScKRH2R7h04DecAJaf/3zj3OHx3A=="],
 
-    "@adatechnology/expense-contracts": ["@adatechnology/expense-contracts@0.1.0", "", {}, "sha512-Glnl+sVkb3PtsydbOUN7RAqAzIPHTW1MT3q2CMbN1Y9Eljj6dHwNicp0nrdQ6EUAUXiXBqpHOn8HanmWyxu32g=="],
+    "@adatechnology/expense-contracts": ["@adatechnology/expense-contracts@0.2.0", "", {}, "sha512-eUSOgm2hu4xO7NsC9FsD/WdiKhzufaf0RjQyGfhJpeDjqwSEE/4k6qQUL0sGtlZsWAS67pnnTSRaVIihHDrCXA=="],
 
-    "@adatechnology/expense-module": ["@adatechnology/expense-module@0.1.0", "", { "dependencies": { "@adatechnology/expense-contracts": "0.1.0", "@adatechnology/module-http": "0.1.1", "zod": "^3.24.1" }, "peerDependencies": { "drizzle-orm": ">=0.36.0 <1" } }, "sha512-+7vdoKdScgL+ODgzlPmvo1lWj789cCNwh1zSC0OS5qVnqbNnQnzWaVnoRZrETXg/gnBlr3G1wXwF8U3YxXWATw=="],
+    "@adatechnology/expense-module": ["@adatechnology/expense-module@0.2.0", "", { "dependencies": { "@adatechnology/expense-contracts": "0.2.0", "@adatechnology/module-http": "0.4.0", "zod": "^3.24.1" }, "peerDependencies": { "drizzle-orm": ">=0.36.0 <1" } }, "sha512-OF/4JJ0fexvpBmvjH+V4+ZJsLRFEL1T4mJGjs8V+2gGwSlUxKU2nv2anCVLHzX5ME6INRSBtoDkBDfXTFwQjxA=="],
 
     "@adatechnology/fiscal-provider": ["@adatechnology/fiscal-provider@0.4.0", "", { "dependencies": { "fast-xml-parser": "^4.5.3", "node-forge": "^1.3.1", "pdfkit": "^0.19.1", "qrcode": "^1.5.4", "xml-crypto": "^6.0.1" } }, "sha512-kZDpmfV60Uc/wzzniculs3EPGspoWZbg3xOyJ8QpIEuXKw/9tQ0v5r6TIjUoUuaP7UK84ZnI49jYQdvcEU2G6Q=="],
 
@@ -137,6 +139,10 @@
 
     "@adatechnology/products-ui": ["@adatechnology/products-ui@0.1.0", "", { "dependencies": { "@adatechnology/image-cutout": "0.1.0", "lucide-react": "^1.21.0" }, "peerDependencies": { "react": "^18 || ^19", "react-dom": "^18 || ^19" } }, "sha512-6OWHU6L+ZG+gtLTTSWyI0OYheqRNpBgoh7XTMp3D+j80+wLMKFcOBtnnpSyobaeuKokwHtYNCVbbDRpicmydcg=="],
 
+    "@adatechnology/purchase-contracts": ["@adatechnology/purchase-contracts@0.1.0", "", { "dependencies": { "@adatechnology/recipe-contracts": "0.1.0", "zod": "^3.24.1" } }, "sha512-7mWLFqFy26PA+XgI83gVNf987QiH49jJ/s3piqVw4wDDd2nBlClEoTgBuCUOlg90jezh37nory69G1xTfZe7JQ=="],
+
+    "@adatechnology/purchase-module": ["@adatechnology/purchase-module@0.1.0", "", { "dependencies": { "@adatechnology/module-http": "0.4.0", "@adatechnology/purchase-contracts": "0.1.0", "@adatechnology/recipe-contracts": "0.1.0", "zod": "^3.24.1" }, "peerDependencies": { "drizzle-orm": ">=0.36.0 <1" } }, "sha512-MF66Plo1jIYxxfbFS+O+nZRemfeC6ZQQvplbE6r/T9AbYEGrpRwrL0b6rdZP5hnwIZH+CmZ9xik/iM41NjJAdA=="],
+
     "@adatechnology/recipe-contracts": ["@adatechnology/recipe-contracts@0.1.0", "", { "dependencies": { "zod": "^3.24.1" } }, "sha512-x15xF3Y8JI/v+ytqmfmlGJeoYmS1rJcNTa6CG5gpoLlCDAV9uqvyFns+TKGLfQXO67eU56vQN9h796YSGFKdWw=="],
 
     "@adatechnology/recipe-module": ["@adatechnology/recipe-module@0.1.0", "", { "dependencies": { "@adatechnology/module-http": "0.4.0", "@adatechnology/recipe-contracts": "0.1.0", "zod": "^3.24.1" }, "peerDependencies": { "drizzle-orm": ">=0.36.0 <1" } }, "sha512-fq+k5BF2S5ZxkhOY1O9yIXaAx9nfxTCP46yyOXVyPITBt3ymkQc33djTzS2gniE1FEGLHmjA78fQJfBdP3t9uw=="],
@@ -147,9 +153,9 @@
 
     "@adatechnology/scheduling-module": ["@adatechnology/scheduling-module@0.1.1", "", { "dependencies": { "@adatechnology/module-http": "0.1.1", "@adatechnology/scheduling-contracts": "0.1.0", "zod": "^3.24.1" }, "peerDependencies": { "drizzle-orm": ">=0.36.0 <1" } }, "sha512-Rv6mvXyW/8JKRdPemw3iFdwuZQ534qeANDOm0o87JgEzpQuuoWHJ09FGLMYwjTvU2BRXFCSYfWysnsDavmltQA=="],
 
-    "@adatechnology/stock-contracts": ["@adatechnology/stock-contracts@0.1.0", "", { "dependencies": { "@adatechnology/recipe-contracts": "0.1.0", "zod": "^3.24.1" } }, "sha512-1sja3QBVliMPwQUFkA8IKnSA/Ta49s/9UkFXSCFww4k0aLvXv/ocf1B93KTltRrGHq2amJbKjKN2E4dKXlx1Lg=="],
+    "@adatechnology/stock-contracts": ["@adatechnology/stock-contracts@0.3.0", "", { "dependencies": { "@adatechnology/recipe-contracts": "0.1.0", "zod": "^3.24.1" } }, "sha512-qlcDc4etZXvVE5dG180BhcSzyIXeUgKNwIky3wHs1+/IU5RaDLY4MszoLy6IW9pr4jI3Tzdflrt+p+z2OFDpLw=="],
 
-    "@adatechnology/stock-module": ["@adatechnology/stock-module@0.1.0", "", { "dependencies": { "@adatechnology/module-http": "0.4.0", "@adatechnology/recipe-contracts": "0.1.0", "@adatechnology/stock-contracts": "0.1.0", "zod": "^3.24.1" }, "peerDependencies": { "drizzle-orm": ">=0.36.0 <1" } }, "sha512-2cDesEiHi3H++Mf/+isjNDnR1bxpH0kEr8qqsGdUl5nMWIz3IeAMlSTJPshZQJ6nYcspUBSCLvrAPsI9KVQRmQ=="],
+    "@adatechnology/stock-module": ["@adatechnology/stock-module@0.3.0", "", { "dependencies": { "@adatechnology/module-http": "0.4.0", "@adatechnology/recipe-contracts": "0.1.0", "@adatechnology/stock-contracts": "0.3.0", "zod": "^3.24.1" }, "peerDependencies": { "drizzle-orm": ">=0.36.0 <1" } }, "sha512-uVkDkqrWNWM9y/sypT61oZFB1kHmZr1wTzQFpN6bw3DXNHQFUQ9iNZuV4Fq2+U05wkQR+Ie1UTaipKdB41VC/A=="],
 
     "@adatechnology/stock-ui": ["@adatechnology/stock-ui@0.1.0", "", { "dependencies": { "@adatechnology/recipe-contracts": "0.1.0", "@adatechnology/recipes-ui": "0.1.0", "@adatechnology/stock-contracts": "0.1.0", "lucide-react": "^1.21.0" }, "peerDependencies": { "react": "^18 || ^19", "react-dom": "^18 || ^19" } }, "sha512-/5gw2YgqH2MfDTdOvTtDjYIVeQN15FX5zhDUOGIwJNCp92qB9zm3xp+hQrLGv7YMZDyT8US2ZXAHiLM+s2EE/Q=="],
 
@@ -1559,13 +1565,13 @@
 
     "@adatechnology/coupons-ui/lucide-react": ["lucide-react@1.28.0", "", { "peerDependencies": { "react": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0" } }, "sha512-fARAFJULsGuDDydjp6+6blekG/sBIM29TerzLjc9bQUKAcEfrSc4ZQKb25KRz4OMKd87cZTb5dgq0w/T6KufVg=="],
 
-    "@adatechnology/expense-module/@adatechnology/module-http": ["@adatechnology/module-http@0.1.1", "", { "dependencies": { "zod": "^3.24.1" } }, "sha512-eIFa2eqDS3Rred0JG4zCg1sdpEnv9vUmoqBzzhrC9UyQY8txJGE7R0gLLPGB7bAJANEw+lYoQIF47at0GtVZaA=="],
-
     "@adatechnology/products-ui/lucide-react": ["lucide-react@1.28.0", "", { "peerDependencies": { "react": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0" } }, "sha512-fARAFJULsGuDDydjp6+6blekG/sBIM29TerzLjc9bQUKAcEfrSc4ZQKb25KRz4OMKd87cZTb5dgq0w/T6KufVg=="],
 
     "@adatechnology/recipes-ui/lucide-react": ["lucide-react@1.28.0", "", { "peerDependencies": { "react": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0" } }, "sha512-fARAFJULsGuDDydjp6+6blekG/sBIM29TerzLjc9bQUKAcEfrSc4ZQKb25KRz4OMKd87cZTb5dgq0w/T6KufVg=="],
 
     "@adatechnology/scheduling-module/@adatechnology/module-http": ["@adatechnology/module-http@0.1.1", "", { "dependencies": { "zod": "^3.24.1" } }, "sha512-eIFa2eqDS3Rred0JG4zCg1sdpEnv9vUmoqBzzhrC9UyQY8txJGE7R0gLLPGB7bAJANEw+lYoQIF47at0GtVZaA=="],
+
+    "@adatechnology/stock-ui/@adatechnology/stock-contracts": ["@adatechnology/stock-contracts@0.1.0", "", { "dependencies": { "@adatechnology/recipe-contracts": "0.1.0", "zod": "^3.24.1" } }, "sha512-1sja3QBVliMPwQUFkA8IKnSA/Ta49s/9UkFXSCFww4k0aLvXv/ocf1B93KTltRrGHq2amJbKjKN2E4dKXlx1Lg=="],
 
     "@adatechnology/stock-ui/lucide-react": ["lucide-react@1.28.0", "", { "peerDependencies": { "react": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0" } }, "sha512-fARAFJULsGuDDydjp6+6blekG/sBIM29TerzLjc9bQUKAcEfrSc4ZQKb25KRz4OMKd87cZTb5dgq0w/T6KufVg=="],
 
@@ -1582,6 +1588,8 @@
     "@esbuild-kit/core-utils/esbuild": ["esbuild@0.18.20", "", { "optionalDependencies": { "@esbuild/android-arm": "0.18.20", "@esbuild/android-arm64": "0.18.20", "@esbuild/android-x64": "0.18.20", "@esbuild/darwin-arm64": "0.18.20", "@esbuild/darwin-x64": "0.18.20", "@esbuild/freebsd-arm64": "0.18.20", "@esbuild/freebsd-x64": "0.18.20", "@esbuild/linux-arm": "0.18.20", "@esbuild/linux-arm64": "0.18.20", "@esbuild/linux-ia32": "0.18.20", "@esbuild/linux-loong64": "0.18.20", "@esbuild/linux-mips64el": "0.18.20", "@esbuild/linux-ppc64": "0.18.20", "@esbuild/linux-riscv64": "0.18.20", "@esbuild/linux-s390x": "0.18.20", "@esbuild/linux-x64": "0.18.20", "@esbuild/netbsd-x64": "0.18.20", "@esbuild/openbsd-x64": "0.18.20", "@esbuild/sunos-x64": "0.18.20", "@esbuild/win32-arm64": "0.18.20", "@esbuild/win32-ia32": "0.18.20", "@esbuild/win32-x64": "0.18.20" }, "bin": { "esbuild": "bin/esbuild" } }, "sha512-ceqxoedUrcayh7Y7ZX6NdbbDzGROiyVBgC4PriJThBKSVPWnnFHZAkfI1lJT8QFkOwH4qOS2SJkS4wvpGl8BpA=="],
 
     "@order-hub/api/typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
+
+    "@order-hub/web/@adatechnology/stock-contracts": ["@adatechnology/stock-contracts@0.1.0", "", { "dependencies": { "@adatechnology/recipe-contracts": "0.1.0", "zod": "^3.24.1" } }, "sha512-1sja3QBVliMPwQUFkA8IKnSA/Ta49s/9UkFXSCFww4k0aLvXv/ocf1B93KTltRrGHq2amJbKjKN2E4dKXlx1Lg=="],
 
     "@order-hub/web/typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
 

@@ -91,6 +91,7 @@ export const FINANCE_DUE_ALERTS_QUEUE = 'finance-due-alerts' as const
 
 export const FINANCE_DUE_JOB = {
   SCAN_DUE_ACCOUNTS: 'scan-due-accounts',
+  SCAN_LATE_PURCHASES: 'scan-late-purchases',
 } as const
 
 export type FinanceDueJobName = (typeof FINANCE_DUE_JOB)[keyof typeof FINANCE_DUE_JOB]
