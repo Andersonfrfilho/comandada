@@ -6,7 +6,8 @@ import { useAuthStore } from '@/stores/authStore'
 import { api } from '@/lib/api'
 import { ORDER_CHANNEL_LABELS, ORDER_TYPE_LABELS, ORDER_STATUS_LABELS } from '@/constants/orderLabels'
 import { Select } from '@/components/ui/Select'
-import { AlertTriangle, Info } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { AlertTriangle, Info, PackageSearch } from 'lucide-react'
 import { OrderIssuesSection } from './components/OrderIssuesSection'
 import { MarketplaceReviewsSection } from './components/MarketplaceReviewsSection'
 
@@ -275,7 +276,14 @@ export function ReportsPage() {
             <p className="text-sm text-gray-500">{report.period.label}</p>
           )}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            to="/reports/stock-consumption"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
+          >
+            <PackageSearch className="h-4 w-4" aria-hidden />
+            Estoque x consumo
+          </Link>
           <div className="w-36">
             <Select
               value={String(month)}

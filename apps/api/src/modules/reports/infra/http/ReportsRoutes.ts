@@ -8,6 +8,7 @@ export function registerReportsRoutes(router: Router, controller: ReportsControl
   router.get('/reports/funnel', authenticate, authorize('reports', 'read'), controller.getFunnelAnalysis)
   router.get('/reports/table-metrics', authenticate, authorize('reports', 'read'), controller.getTableMetrics)
   router.get('/reports/ingredients-ranking', authenticate, authorize('reports', 'read'), controller.getIngredientsRanking)
+  router.get('/reports/stock-consumption', authenticate, authorize('reports', 'read'), controller.getStockConsumption)
   router.get('/reports/product-profit', authenticate, authorize('reports', 'read'), controller.getProductProfit)
   router.get('/reports/preparation-time-comparison', authenticate, authorize('reports', 'read'), controller.getPreparationTimeComparison)
 }
