@@ -185,6 +185,7 @@ import { ExportOrdersCSVUseCase } from '@/modules/reports/application/use-cases/
 import { GetMonthlyReportUseCase } from '@/modules/reports/application/use-cases/GetMonthlyReportUseCase'
 import { GetFunnelAnalysisUseCase } from '@/modules/reports/application/use-cases/GetFunnelAnalysisUseCase'
 import { GetTableMetricsUseCase } from '@/modules/reports/application/use-cases/GetTableMetricsUseCase'
+import { GetStockConsumptionReportUseCase } from '@/modules/reports/application/use-cases/GetStockConsumptionReportUseCase'
 import { GetIngredientsRankingUseCase } from '@/modules/reports/application/use-cases/GetIngredientsRankingUseCase'
 import { GetProductProfitUseCase } from '@/modules/reports/application/use-cases/GetProductProfitUseCase'
 import { GetPreparationTimeComparisonUseCase } from '@/modules/reports/application/use-cases/GetPreparationTimeComparisonUseCase'
@@ -505,6 +506,7 @@ export function buildContainer(wsHub: WebSocketHub): AppContainer {
   const getIngredientsRankingUseCase = new GetIngredientsRankingUseCase(db)
   const getProductProfitUseCase = new GetProductProfitUseCase(db)
   const getPreparationTimeComparisonUseCase = new GetPreparationTimeComparisonUseCase(db)
+  const getStockConsumptionReportUseCase = new GetStockConsumptionReportUseCase(db, (query) => recipeModule.useCases.lookupRecipes.execute(query))
   const reportsController = new ReportsController(
     exportOrdersCSVUseCase,
     getMonthlyReportUseCase,
@@ -512,7 +514,8 @@ export function buildContainer(wsHub: WebSocketHub): AppContainer {
     getTableMetricsUseCase,
     getIngredientsRankingUseCase,
     getProductProfitUseCase,
-    getPreparationTimeComparisonUseCase
+    getPreparationTimeComparisonUseCase,
+    getStockConsumptionReportUseCase
   )
 
   // Settings

@@ -6,6 +6,10 @@ import type { GetTableMetricsUseCase } from '../../application/use-cases/GetTabl
 import type { GetIngredientsRankingUseCase } from '../../application/use-cases/GetIngredientsRankingUseCase'
 import type { GetProductProfitUseCase } from '../../application/use-cases/GetProductProfitUseCase'
 import type { GetPreparationTimeComparisonUseCase } from '../../application/use-cases/GetPreparationTimeComparisonUseCase'
+import type { GetStockConsumptionReportUseCase } from '../../application/use-cases/GetStockConsumptionReportUseCase'
+import { CONSUMPTION_SORT_FIELDS, CONSUMPTION_STATUSES } from '../../shared/stockConsumption'
+import { localMidnight } from '../../shared/revenue'
+import { parsePageRequest, parseSortDirection, pickAllowed } from '@/shared/utils/listQuery'
 import { UnauthorizedError, ValidationError } from '@/shared/errors/AppError'
 
 export class ReportsController {
@@ -16,7 +20,8 @@ export class ReportsController {
     private readonly getTableMetricsUseCase: GetTableMetricsUseCase,
     private readonly getIngredientsRankingUseCase: GetIngredientsRankingUseCase,
     private readonly getProductProfitUseCase: GetProductProfitUseCase,
-    private readonly getPreparationTimeComparisonUseCase: GetPreparationTimeComparisonUseCase
+    private readonly getPreparationTimeComparisonUseCase: GetPreparationTimeComparisonUseCase,
+    private readonly getStockConsumptionReportUseCase: GetStockConsumptionReportUseCase
   ) {}
 
   exportOrders: RouteHandler = async (request, response) => {
@@ -119,6 +124,29 @@ export class ReportsController {
     response.json(ranking)
   }
 
+  getStockConsumption: RouteHandler = async (request, response) => {
+    if (!request.user) throw new UnauthorizedError()
+
+    const { from, to, search, status, sortBy, sortDirection } = request.query
+    const range = parseLocalDateRange(from, to)
+    const { page, pageSize } = parsePageRequest(request.query)
+    const trimmedSearch = search?.trim()
+    const validStatus = pickAllowed(status, CONSUMPTION_STATUSES)
+
+    const report = await this.getStockConsumptionReportUseCase.execute({
+      establishmentId: request.user.establishmentId,
+      range,
+      page,
+      pageSize,
+      ...(trimmedSearch ? { search: trimmedSearch } : {}),
+      ...(validStatus ? { status: validStatus } : {}),
+      sortBy: pickAllowed(sortBy, CONSUMPTION_SORT_FIELDS) ?? 'status',
+      sortDirection: parseSortDirection(sortDirection) ?? 'asc',
+    })
+
+    response.json(report)
+  }
+
   getProductProfit: RouteHandler = async (request, response) => {
     if (!request.user) throw new UnauthorizedError()
 
@@ -154,4 +182,23 @@ export class ReportsController {
 
     response.json(comparison)
   }
+}
+
+const LOCAL_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/
+const MAX_CONSUMPTION_PERIOD_DAYS = 366
+
+// `from` e `to` são dias do calendário do restaurante, os dois inclusos.
+function parseLocalDateRange(from: string | undefined, to: string | undefined): { from: Date; to: Date } {
+  const fromMatch = from ? LOCAL_DATE_PATTERN.exec(from) : null
+  const toMatch = to ? LOCAL_DATE_PATTERN.exec(to) : null
+  if (!fromMatch || !toMatch) throw new ValidationError('Informe `from` e `to` no formato AAAA-MM-DD')
+  const start = localMidnight(Number(fromMatch[1]), Number(fromMatch[2]), Number(fromMatch[3]))
+  const endExclusive = localMidnight(Number(toMatch[1]), Number(toMatch[2]), Number(toMatch[3]) + 1)
+  if (Number.isNaN(start.getTime()) || Number.isNaN(endExclusive.getTime()) || endExclusive <= start) {
+    throw new ValidationError('Período inválido: a data final não pode ser anterior à inicial')
+  }
+  if (endExclusive.getTime() - start.getTime() > MAX_CONSUMPTION_PERIOD_DAYS * 86_400_000) {
+    throw new ValidationError(`Período máximo de ${MAX_CONSUMPTION_PERIOD_DAYS} dias`)
+  }
+  return { from: start, to: endExclusive }
 }

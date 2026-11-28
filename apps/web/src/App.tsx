@@ -21,6 +21,7 @@ import { StockPage } from '@/pages/stock/StockPage'
 import { ShoppingListPage } from '@/pages/shoppingList/ShoppingListPage'
 import { CampaignsPage } from '@/pages/campaigns/CampaignsPage'
 import { ReportsPage } from '@/pages/reports/ReportsPage'
+import { StockConsumptionPage } from '@/pages/reports/StockConsumptionPage'
 import { SettingsPage } from '@/pages/settings/SettingsPage'
 import { FiscalDocumentsPage } from '@/pages/fiscal/FiscalDocumentsPage'
 import { FinancePage } from '@/pages/finance/FinancePage'
@@ -290,6 +291,14 @@ export default function App() {
             element={
               <PermissionGate>
                 <ReportsPage />
+              </PermissionGate>
+            }
+          />
+          <Route
+            path="/reports/stock-consumption"
+            element={
+              <PermissionGate>
+                <StockConsumptionPage />
               </PermissionGate>
             }
           />
