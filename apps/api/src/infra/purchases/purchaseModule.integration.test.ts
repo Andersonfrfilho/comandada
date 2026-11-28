@@ -105,8 +105,6 @@ describe.skipIf(!DATABASE_URL)('Compras no Comandada (Postgres)', () => {
     await db.execute(sql`TRUNCATE expense.expenses CASCADE`)
     establishmentId = await newEstablishment('Yuyaki')
     otherEstablishmentId = await newEstablishment('Outro')
-    await setSetting('purchases.enabled', true)
-    await setSetting('purchases.enabled', true, otherEstablishmentId)
     const salmon = await stockModules.recipeModule.useCases.createIngredient.execute({
       companyId: establishmentId,
       input: { name: 'Salmão', unit: 'kg', costPerUnit: '70', supplier: null, notes: null },
@@ -116,6 +114,7 @@ describe.skipIf(!DATABASE_URL)('Compras no Comandada (Postgres)', () => {
 
   it('desligado no restaurante: Compras responde que não existe', async () => {
     const offId = await newEstablishment('Sem compras')
+    await setSetting('purchases.enabled', false, offId)
     await expect(purchases.useCases.suppliers.list({ companyId: offId, query: listSuppliersQuerySchema.parse({}) })).rejects.toMatchObject({
       code: 'PURCHASE_DISABLED',
     })

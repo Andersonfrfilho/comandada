@@ -405,7 +405,8 @@ máximo de cada plataforma, CSV). **Relatórios → Avaliações iFood** (Review
 
 `@adatechnology/purchase-module` (schema `purchase`), ligado em `apps/api/src/infra/purchases/purchaseModule.ts`,
 rotas em `/sdk/purchases` (sem as `/service/*`), tela **Compras** (`apps/web/src/pages/purchases/`, `purchase-ui`).
-- Desligado por padrão: `purchases.enabled` em `settings` (Configurações → O que o bot aceita). Limite de aprovação em
+- Ligado por padrão onde o módulo está instalado (o SDK já liga tudo sem `isEnabledForCompany`); `purchases.enabled = false`
+  em `settings` desliga o restaurante (Configurações → O que o bot aceita). Limite de aprovação em
   `purchases.approval_threshold` (vazio = nenhum pedido pede aprovação); quem submeteu não aprova.
 - Permissão `purchases` (migration `0062`): `read` vê, `write` lança/envia/recebe, `manage` aprova. Quem tem
   `finance:write` recebe as três; `users:manage` também `delete`. Fora de `ALL_RESOURCES` do seed para não mexer nos ids.

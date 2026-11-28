@@ -16,6 +16,7 @@ import {
   SETTING_FIELDS,
   SETTING_SECTIONS,
   STOCK_ENABLED_SETTING_KEY,
+  PURCHASES_ENABLED_SETTING_KEY,
   WEEK_DAYS,
   parseSettingValue,
   parseWorkingDays,
@@ -99,6 +100,8 @@ export function SettingsPage() {
   function savedValue(field: SettingField): string {
     // Sem valor gravado, o servidor decide pelo uso: mostra o estado real, não "desligado".
     if (field.key === STOCK_ENABLED_SETTING_KEY && !(field.key in settings)) return String(isStockEnabledNow)
+    // Compras vem ligado sem valor gravado.
+    if (field.key === PURCHASES_ENABLED_SETTING_KEY && !(field.key in settings)) return 'true'
     if (field.key in settings) return settingToString(settings[field.key])
     return field.type === 'boolean' ? 'false' : ''
   }

@@ -9,7 +9,7 @@ export const PURCHASES_APPROVAL_THRESHOLD_SETTING_KEY = 'purchases.approval_thre
 const MONEY_PATTERN = /^\d+(\.\d{1,2})?$/
 
 export type PurchaseSettings = {
-  /** Desligado por padrão: o dono liga por restaurante. */
+  /** Ligado por padrão (decisão do Anderson); `purchases.enabled = false` desliga o restaurante. */
   readonly enabled: boolean
   /** Total (2 casas) acima do qual o pedido pede aprovação; `null` = nunca pede. */
   readonly approvalThreshold: string | null
@@ -18,7 +18,7 @@ export type PurchaseSettings = {
 type Database = NodePgDatabase<typeof schema>
 
 export function parseEnabledSetting(value: unknown): boolean {
-  return value === true || value === 'true'
+  return value !== false && value !== 'false'
 }
 
 // Aceita número ou texto ("1500", "1500.5", "1500,50"); vazio, zero ou inválido = sem limite.

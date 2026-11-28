@@ -3,12 +3,12 @@ import { describe, expect, it } from 'bun:test'
 import { parseApprovalThresholdSetting, parseEnabledSetting } from './purchaseSettings'
 
 describe('parseEnabledSetting', () => {
-  it('liga só com true explícito', () => {
+  it('ligado por padrão; só false explícito desliga', () => {
+    expect(parseEnabledSetting(undefined)).toBe(true)
     expect(parseEnabledSetting(true)).toBe(true)
     expect(parseEnabledSetting('true')).toBe(true)
-    expect(parseEnabledSetting(undefined)).toBe(false)
-    expect(parseEnabledSetting('sim')).toBe(false)
     expect(parseEnabledSetting(false)).toBe(false)
+    expect(parseEnabledSetting('false')).toBe(false)
   })
 })
 
