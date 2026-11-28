@@ -239,3 +239,36 @@ Resgate/liberação na criação e no cancelamento do pedido, desconto no total,
 - `bun run typecheck` (api): limpo. Web não foi tocado.
 - `bun test` sem banco: 319 passam, 95 puladas (os 4 testes novos de banco), 0 falham (linha de base 313/91/0).
 - `TEST_DATABASE_URL=… bun test` (api inteira): 394 passam, 0 falham (inclui os 4 novos em `OrderStockSdk.integration.test.ts`).
+
+---
+
+# Evidência: relatório "Estoque x consumo"
+
+- Data: 2026-11-28. Banco: PostgreSQL 16 descartável (`comandada-rsc-test-pg7`) e Redis descartável; nada de staging ou produção.
+
+## O que foi feito
+
+- **Rota:** `GET /reports/stock-consumption` (`authenticate` + `reports:read`, como o ranking de insumos). `companyId` só do token. Query: `from`, `to` (AAAA-MM-DD, dias do calendário de `America/Sao_Paulo`, os dois inclusos, máximo 366 dias), `search`, `status`, `page`, `pageSize` (máx. 100), `sortBy` (`name|expected|recorded|difference|entries|currentLevel|status`), `sortDirection`. Resposta: `data`, `total`, `page`, `pageSize`, `totalPages`, `statusCounts` (do filtro de busca, antes do filtro de situação) e `productsWithoutRecipe`.
+- **Código:** `GetStockConsumptionReportUseCase` (4 consultas em paralelo: vendido por produto, totais de movimento por insumo, saldos, insumos; mais uma busca de fichas em lote pela fonte que expande combo) e o cálculo puro em `modules/reports/shared/stockConsumption.ts`.
+- **Esperado:** soma de quantidade vendida x linha da ficha / rendimento, convertida para a unidade do insumo (g para kg etc.), com combo expandido por `createKitExpandingRecipeSource` (a mesma da baixa). Entram pedidos nos status em que a baixa acontece (`in_production`, `ready`, `in_delivery`, `picked_up`, `completed`); cancelado fica de fora. Momento do pedido: `production_started_at`, senão o primeiro marco existente. **Limitação:** usa as fichas de hoje; ficha editada no meio do período muda o esperado (aviso na tela).
+- **Registrado:** saída (`out`) com chave `order:%` menos a devolução por cancelamento (como no ranking), por `created_at` do movimento. Também: entradas (`in` que não é devolução), ajustes (`adjust` e `out` sem chave de pedido, com sinal), perdas (`loss`), saldo atual. Insumo sem esperado, sem movimento e com saldo >= 0 não aparece.
+- **Situação:** `negative` (saldo < 0, vale mais que o resto), `no_recipe` (saiu estoque e nenhuma ficha vendida usa o insumo), `under`/`over` (diferença além de 2% do esperado), `ok`. Produtos vendidos sem ficha (ou combo sem ficha de componentes) vêm numa lista à parte com a quantidade vendida.
+- **Tela:** `/reports/stock-consumption` (botão "Estoque x consumo" em Relatórios; mesma permissão `reports:read`). Busca primeiro, período digitável DD/MM/AAAA (`MaskedDateInput`, sem controle nativo), situação com o Select da casa, tabela zebrada com ordenação, paginação no servidor e total, cartões abaixo de `md`, pílula por situação, exportação CSV e Excel (.xls XML 2003, sem dependência nova), "todos do filtro" (busca todas as páginas de 100) ou "só esta página".
+- Sem mudança de dependência, schema ou migration.
+
+## Testes
+
+- `apps/api`: `stockConsumption.test.ts` (unitário: g para kg com rendimento, combo + venda avulsa, produto sem ficha, tolerância, devolução, ordenação). `GetStockConsumptionReportUseCase.integration.test.ts` (Postgres): bolo + combo batem; cancelado fora do esperado e devolução descontada; pedido sem baixa vira "baixa a menos" e produto sem ficha é listado; período, busca e situação; outra empresa não vê nada.
+- `apps/web`: `stockConsumptionReport.test.ts` (máscara e conversão de data, período padrão, CSV e planilha).
+- Gates: api typecheck limpo, `bun test` 329 passam / 102 puladas / 0 falham (com banco, os de relatório: 19 de 19); web typecheck limpo, `bun test src` 140 passam, `bun run build` ok.
+
+## Verificação visual (seed de desenvolvimento + insumos de demonstração)
+
+- 1366 e 375: `scrollWidth - innerWidth` = 0; `select`/`date`/`number` nativos: 0; console e respostas >= 400: nenhum erro. 24 insumos, 20 linhas por página, 20 cartões no celular.
+- Prints (2x): `screens/estoque-x-consumo-1366.png` e `estoque-x-consumo-375.png` (o de 375 mostra o topo e os filtros; os cartões ficam abaixo da dobra).
+- Pendente: o range de datas da casa (atalhos, feriados) não existe no painel; segue a lacuna registrada na fase de campanhas. Tooltip da pílula é `title` + foco por teclado (sem toque).
+
+## Próximos passos: fornecedores e compras
+
+- **Fornecedor é genérico: vai para o SDK, não para uma tabela da ComandAdA.** O `stock-module` (schema `stock`) é o dono natural: fornecedor (nome, contato, prazo) e a ligação fornecedor-insumo (`ingredient_id`, preço, embalagem, prazo) ficam lá, por PR no SDK (branch, changeset, testes) e o app só configura. Hoje `recipes.ingredients.supplier` é texto livre e continua só como rótulo até o SDK existir. Esta branch não cria tabela, coluna nem migration de fornecedor.
+- **Bot de sugestão de compra** usa três entradas já existentes: (1) a lista de compras (o que falta para cobrir o mínimo e as fichas), (2) este relatório (consumo esperado do período e furos de lançamento: "baixa a menos", "estoque negativo" avisam que o saldo real é incerto, então a sugestão pede contagem antes), (3) fornecedores por insumo (preço, embalagem, prazo). Sugestão = consumo esperado por dia x prazo de entrega + mínimo - saldo, arredondada à embalagem do fornecedor; o bot só propõe e o gerente confirma. Envio de pedido a fornecedor é mensagem em nome do cliente: sempre com confirmação.
