@@ -5,6 +5,7 @@ import { runMetaWhatsAppMigrations } from '@adatechnology/meta-whatsapp-module'
 import { runSchedulingMigrations } from '@adatechnology/scheduling-module'
 import { runCouponMigrations } from '@adatechnology/coupon-module'
 import { runExpenseMigrations } from '@adatechnology/expense-module'
+import { runPurchaseMigrations } from '@adatechnology/purchase-module'
 import { Pool } from 'pg'
 import path from 'path'
 import * as schema from './schema'
@@ -42,6 +43,8 @@ export async function runMigrations(): Promise<void> {
   await runCouponMigrations({ db, migrate })
   // Contas a pagar: schema `expense` e journal `drizzle.expense_migrations`.
   await runExpenseMigrations({ db, migrate })
+  // Compras: schema `purchase` e journal `purchase_migrations` (depois do estoque e das contas, que ele usa).
+  await runPurchaseMigrations({ db, migrate })
 
   // Triggers não podem ser expressos em schema Drizzle — aplicados aqui (idempotente)
   await db.execute(sql`

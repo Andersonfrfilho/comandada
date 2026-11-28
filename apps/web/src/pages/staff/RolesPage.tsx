@@ -43,6 +43,7 @@ const RESOURCES = [
   { key: 'settings', label: 'Configurações' },
   { key: 'conversations', label: 'Conversas' },
   { key: 'fiscal', label: 'Fiscal' },
+  { key: 'purchases', label: 'Compras' },
 ] as const
 
 const ACTIONS = [

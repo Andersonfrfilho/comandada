@@ -1,10 +1,13 @@
 import { and, eq, inArray } from 'drizzle-orm'
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres'
 import { createRecipeModule, type RecipeModule } from '@adatechnology/recipe-module'
+import type { IncomingSupplyPort, SupplierDirectoryPort } from '@adatechnology/stock-contracts'
 import { createStockModule, type StockModule } from '@adatechnology/stock-module'
 
 import { db } from '@/infra/database/connection'
 import * as schema from '@/infra/database/schema'
+import { createPurchaseSettingsReader } from '@/infra/purchases/purchaseSettings'
+import { createPurchaseStockPorts } from '@/infra/purchases/purchaseStockPorts'
 import { createKitExpandingRecipeSource } from './kitRecipeSource'
 import { createPreparationMirrorHooks } from './preparationMirror'
 import { isStockEnabledForCompany } from './stockEnabled'
@@ -22,6 +25,8 @@ export type RecipeStockModules = {
 type CreateRecipeStockModulesParams = {
   readonly database: Database
   readonly isStockEnabled: (companyId: string) => boolean | Promise<boolean>
+  /** Compras ligado: saldo com "a caminho" e fornecedores vindos de Compras (cadastro do estoque só leitura). */
+  readonly purchasePorts?: { readonly incoming: IncomingSupplyPort; readonly supplierDirectory: SupplierDirectoryPort }
 }
 
 async function findExistingProductIds(
@@ -55,6 +60,7 @@ export function createRecipeStockModules(params: CreateRecipeStockModulesParams)
     providers: {
       catalog: { findIngredients: (query) => recipeModule.useCases.findIngredients.execute(query) },
       recipes: createKitExpandingRecipeSource({ database, lookupRecipes: (query) => recipeModule.useCases.lookupRecipes.execute(query) }),
+      ...(params.purchasePorts ?? {}),
     },
     hooks: createStockExpiryHooks(database),
   })
@@ -62,7 +68,17 @@ export function createRecipeStockModules(params: CreateRecipeStockModulesParams)
   return { recipeModule, stockModule }
 }
 
-const modules = createRecipeStockModules({ database: db, isStockEnabled: isStockEnabledForCompany })
+const readPurchaseSettings = createPurchaseSettingsReader(db)
+
+const modules = createRecipeStockModules({
+  database: db,
+  isStockEnabled: isStockEnabledForCompany,
+  purchasePorts: createPurchaseStockPorts({
+    // Compras importa este arquivo: a referência é resolvida só na hora da chamada.
+    resolvePurchaseModule: async () => (await import('@/infra/purchases/purchaseModule')).purchaseModule,
+    isPurchasesEnabled: async (establishmentId) => (await readPurchaseSettings(establishmentId)).enabled,
+  }),
+})
 
 export const recipeModule: RecipeModule = modules.recipeModule
 export const stockModule: StockModule = modules.stockModule

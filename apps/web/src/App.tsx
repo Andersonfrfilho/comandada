@@ -19,6 +19,7 @@ import { CatalogPage } from '@/pages/catalog/CatalogPage'
 import { ProductDetailPage } from '@/pages/catalog/ProductDetailPage'
 import { StockPage } from '@/pages/stock/StockPage'
 import { ShoppingListPage } from '@/pages/shoppingList/ShoppingListPage'
+import { PurchasesPage } from '@/pages/purchases/PurchasesPage'
 import { CampaignsPage } from '@/pages/campaigns/CampaignsPage'
 import { ReportsPage } from '@/pages/reports/ReportsPage'
 import { StockConsumptionPage } from '@/pages/reports/StockConsumptionPage'
@@ -275,6 +276,14 @@ export default function App() {
             element={
               <PermissionGate>
                 <ShoppingListPage />
+              </PermissionGate>
+            }
+          />
+          <Route
+            path="/purchases"
+            element={
+              <PermissionGate>
+                <PurchasesPage />
               </PermissionGate>
             }
           />

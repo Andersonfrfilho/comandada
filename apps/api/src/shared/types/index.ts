@@ -62,5 +62,6 @@ export type Resource =
   | 'fiscal'
   | 'customers'
   | 'finance'
+  | 'purchases'
 
 export type Action = 'read' | 'write' | 'delete' | 'manage'

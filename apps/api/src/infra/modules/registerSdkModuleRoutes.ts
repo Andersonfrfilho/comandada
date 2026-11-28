@@ -1,10 +1,12 @@
 import { createCouponRoutes } from '@adatechnology/coupon-module'
 import { createModuleFetchRouter } from '@adatechnology/module-http/fetch'
 import type { ModuleRouteTable } from '@adatechnology/module-http'
+import { createPurchaseRoutes } from '@adatechnology/purchase-module'
 import { createRecipeRoutes } from '@adatechnology/recipe-module'
 import { createStockRoutes } from '@adatechnology/stock-module'
 
 import { couponModule } from '@/infra/coupons/couponModule'
+import { purchaseModule } from '@/infra/purchases/purchaseModule'
 import { buildCorsAndSecurityHeaders, type Router } from '@/infra/http/router'
 import { recipeModule, stockModule } from '@/infra/recipes/recipeStockModules'
 import { clientIp } from '@/modules/storefront/infra/http/StorefrontController'
@@ -43,8 +45,14 @@ export function requireDeleteScope(routes: ModuleRouteTable, deleteScope: string
   return routes.map((route) => (route.method === 'DELETE' ? { ...route, requiredScopes: [deleteScope] } : route))
 }
 
+// Rotas `/service/*` de Compras são de backend para backend: o Comandada chama os use cases direto.
+export function selectHttpPurchaseRoutes(routes: ModuleRouteTable): ModuleRouteTable {
+  return routes.filter((route) => !route.path.startsWith('/service/'))
+}
+
 export function registerSdkModuleRoutes(router: Router): void {
   mountModule({ router, routes: requireDeleteScope(createRecipeRoutes({ module: recipeModule }), RECIPES_DELETE_SCOPE), basePath: MODULE_BASE_PATH.RECIPES })
   mountModule({ router, routes: requireDeleteScope(createStockRoutes({ module: stockModule }), STOCK_DELETE_SCOPE), basePath: MODULE_BASE_PATH.STOCK })
   mountModule({ router, routes: selectHttpCouponRoutes(createCouponRoutes({ module: couponModule })), basePath: MODULE_BASE_PATH.COUPONS })
+  mountModule({ router, routes: selectHttpPurchaseRoutes(createPurchaseRoutes({ module: purchaseModule })), basePath: MODULE_BASE_PATH.PURCHASES })
 }

@@ -15,6 +15,7 @@ function movement(params: { kind: string; sourceKey: string; at: string }): Move
     delta: params.kind === 'out' ? '-1.0000' : '1.0000',
     unit: 'kg',
     reason: 'x',
+    category: null,
     actorId: null,
     sourceKey: params.sourceKey,
     createdAt: new Date(params.at),

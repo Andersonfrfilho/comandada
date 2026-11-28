@@ -16,6 +16,7 @@ export type PermissionResource =
   | 'fiscal'
   | 'finance'
   | 'customers'
+  | 'purchases'
 
 export type PermissionAction = 'read' | 'write' | 'delete' | 'manage'
 

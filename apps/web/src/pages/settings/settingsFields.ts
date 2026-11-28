@@ -30,6 +30,8 @@ export interface SettingSection {
 }
 
 export const STOCK_ENABLED_SETTING_KEY = 'stock.enabled'
+export const PURCHASES_ENABLED_SETTING_KEY = 'purchases.enabled'
+export const PURCHASES_APPROVAL_THRESHOLD_SETTING_KEY = 'purchases.approval_threshold'
 
 export const SETTING_SECTIONS: SettingSection[] = [
   { key: 'marca', title: 'Marca', description: 'Como o painel aparece para a equipe e para quem abre o login.' },
@@ -66,11 +68,13 @@ export const SETTING_FIELDS: SettingField[] = [
   { key: 'accept_pickup', label: 'Aceitar retirada', type: 'boolean', section: 'funcionalidades' },
   { key: 'accept_table', label: 'Aceitar pedidos na mesa', type: 'boolean', section: 'funcionalidades' },
   { key: STOCK_ENABLED_SETTING_KEY, label: 'Controlar estoque', type: 'boolean', section: 'funcionalidades', description: 'Desligado, os pedidos não baixam o estoque e as telas de estoque ficam indisponíveis' },
+  { key: PURCHASES_ENABLED_SETTING_KEY, label: 'Compras com fornecedores', type: 'boolean', section: 'funcionalidades', description: 'Pedidos de compra, chegada com a nota e conta a pagar automática. Vem ligado; desligado, a tela Compras fica indisponível' },
   { key: 'ignore_hours', label: 'Bot atende fora do horário', type: 'boolean', section: 'funcionalidades', description: 'Ligado, o bot atende a qualquer hora (útil para testes)' },
 
   { key: 'currency', label: 'Moeda', type: 'text', section: 'outros', placeholder: 'BRL' },
   { key: 'timezone', label: 'Fuso horário', type: 'text', section: 'outros', placeholder: 'America/Sao_Paulo' },
   { key: 'expiry_alert_days', label: 'Alerta de validade do estoque', type: 'number', section: 'outros', suffix: 'dias', step: '1', description: 'Avisa quando um lote vence dentro deste prazo' },
+  { key: PURCHASES_APPROVAL_THRESHOLD_SETTING_KEY, label: 'Aprovar compras acima de', type: 'number', section: 'outros', prefix: 'R$', step: '0.01', placeholder: '0,00', description: 'Pedido de compra acima deste valor espera um gerente aprovar (quem pediu não aprova). Vazio ou 0: nenhum pedido pede aprovação' },
   { key: 'default_printer', label: 'Impressora padrão', type: 'text', section: 'outros' },
 ]
 
