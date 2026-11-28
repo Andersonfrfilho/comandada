@@ -29,6 +29,9 @@ const PURCHASE_TABS: readonly StockTabOption<PurchaseTab>[] = [
   { id: PURCHASE_TAB.REPORTS, label: 'Relatórios' },
 ]
 
+/** Sem porta de demanda no Comandada: não há sugestão de compra para indicar na lista vazia. */
+const PURCHASE_MESSAGES = { emptyOrders: 'Nenhum pedido ainda. Crie o primeiro em Novo pedido.' } as const
+
 const PURCHASES_CAPABILITIES_QUERY_KEY = ['sdk-purchases-capabilities'] as const
 
 export function PurchasesPage() {
@@ -66,7 +69,7 @@ export function PurchasesPage() {
         </div>
       )}
       {isEnabled && (
-        <PurchaseProvider api={purchaseApi}>
+        <PurchaseProvider api={purchaseApi} messages={PURCHASE_MESSAGES}>
           <StockTabs tabs={PURCHASE_TABS} activeTab={activeTab} onChange={setActiveTab} />
           {activeTab === PURCHASE_TAB.ORDERS && <PurchaseOrdersWorkspace dispatchChannels={capabilities?.dispatchChannels ?? ['manual']} />}
           {activeTab === PURCHASE_TAB.SUPPLIERS && <PurchaseSuppliersWorkspace />}
