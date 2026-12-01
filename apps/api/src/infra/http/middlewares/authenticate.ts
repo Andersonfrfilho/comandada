@@ -1,12 +1,9 @@
-import { jwtVerify, type JWTPayload } from 'jose'
+import { accessTokens } from '@/infra/auth/accessToken'
 import type { Middleware } from '../router'
 import { UnauthorizedError } from '@/shared/errors/AppError'
 import type { AuthenticatedUser } from '@/shared/types'
 
-const JWT_SECRET = new TextEncoder().encode(process.env.JWT_SECRET ?? 'change-me')
-
-interface AuthPayload extends JWTPayload {
-  sub: string
+interface AuthPayload {
   establishmentId: string
   email: string
   name: string
@@ -14,33 +11,24 @@ interface AuthPayload extends JWTPayload {
   permissions: Array<{ resource: string; action: string }>
 }
 
-function isAuthPayload(payload: JWTPayload): payload is AuthPayload {
+function isAuthPayload(claims: Readonly<Record<string, unknown>>): claims is AuthPayload & Record<string, unknown> {
   return (
-    typeof payload.sub === 'string' &&
-    typeof (payload as Record<string, unknown>)['establishmentId'] === 'string' &&
-    typeof (payload as Record<string, unknown>)['email'] === 'string' &&
-    typeof (payload as Record<string, unknown>)['role'] === 'string' &&
-    Array.isArray((payload as Record<string, unknown>)['permissions'])
+    typeof claims['establishmentId'] === 'string' &&
+    typeof claims['email'] === 'string' &&
+    typeof claims['role'] === 'string' &&
+    Array.isArray(claims['permissions'])
   )
 }
 
 export async function verifyAccessToken(token: string): Promise<AuthenticatedUser> {
-  let payload: JWTPayload
-  try {
-    const result = await jwtVerify(token, JWT_SECRET, {
-      algorithms: ['HS256'],
-    })
-    payload = result.payload
-  } catch {
+  const verified = await accessTokens().verify(token)
+  if (!verified || !isAuthPayload(verified.claims)) {
     throw new UnauthorizedError('invalid_token')
   }
-
-  if (!isAuthPayload(payload)) {
-    throw new UnauthorizedError('invalid_token')
-  }
+  const payload = verified.claims
 
   return {
-    id: payload.sub,
+    id: verified.subject,
     establishmentId: payload.establishmentId,
     email: payload.email,
     name: payload.name,

@@ -1,11 +1,9 @@
-import { SignJWT } from 'jose'
+import { accessTokens } from '@/infra/auth/accessToken'
 import { createHash, randomBytes } from 'crypto'
 import type { UserRepository } from '../../domain/repositories/UserRepository'
 import type { CacheProvider } from '@/shared/providers/CacheProvider'
 import { UnauthorizedError } from '@/shared/errors/AppError'
 
-const JWT_SECRET = new TextEncoder().encode(process.env.JWT_SECRET ?? 'change-me')
-const ACCESS_TOKEN_TTL = '15m'
 const REFRESH_TOKEN_TTL_SECONDS = 60 * 60 * 24 * 7
 
 interface RefreshOutput {
@@ -54,18 +52,16 @@ export class RefreshTokenUseCase {
       throw new UnauthorizedError('invalid_refresh_token')
     }
 
-    const accessToken = await new SignJWT({
-      establishmentId: userWithRole.establishmentId,
-      email: userWithRole.email,
-      name: userWithRole.name,
-      role: userWithRole.role.name,
-      permissions: userWithRole.role.permissions,
+    const accessToken = await accessTokens().sign({
+      subject: userWithRole.id,
+      claims: {
+        establishmentId: userWithRole.establishmentId,
+        email: userWithRole.email,
+        name: userWithRole.name,
+        role: userWithRole.role.name,
+        permissions: userWithRole.role.permissions,
+      },
     })
-      .setProtectedHeader({ alg: 'HS256' })
-      .setSubject(userWithRole.id)
-      .setIssuedAt()
-      .setExpirationTime(ACCESS_TOKEN_TTL)
-      .sign(JWT_SECRET)
 
     // Issue new refresh token (rotation)
     const newRawToken = randomBytes(32).toString('hex')

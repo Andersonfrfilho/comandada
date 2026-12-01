@@ -17,6 +17,7 @@
   "dependencies": {
     "@adatechnology/coupon-contracts": "0.2.0",
     "@adatechnology/coupon-module": "0.2.0",
+    "@adatechnology/cryptography": "0.2.1",
     "@adatechnology/expense-module": "0.2.0",
     "@adatechnology/fiscal-provider": "0.4.0",
     "@adatechnology/food99-marketplace-provider": "0.1.0",

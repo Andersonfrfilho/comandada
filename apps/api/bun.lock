@@ -7,6 +7,7 @@
       "dependencies": {
         "@adatechnology/coupon-contracts": "0.2.0",
         "@adatechnology/coupon-module": "0.2.0",
+        "@adatechnology/cryptography": "0.2.1",
         "@adatechnology/expense-module": "0.2.0",
         "@adatechnology/fiscal-provider": "0.4.0",
         "@adatechnology/food99-marketplace-provider": "0.1.0",
@@ -61,6 +62,8 @@
 
     "@adatechnology/coupon-module": ["@adatechnology/coupon-module@0.2.0", "", { "dependencies": { "@adatechnology/coupon-contracts": "0.2.0", "@adatechnology/module-http": "0.4.0", "zod": "^3.24.1" }, "peerDependencies": { "drizzle-orm": ">=0.36.0 <1" } }, "sha512-pefMAwuwBIZrOI7+Zx4JkrIYultcOsUglzY0c4dN5Tb4yWEc58uyR6hPx4TUnmLTFSxZI6crohKgO74B8qspbg=="],
 
+    "@adatechnology/cryptography": ["@adatechnology/cryptography@0.2.1", "", { "dependencies": { "@adatechnology/keycloak-jwt": "0.2.1", "@adatechnology/secret-envelope": "0.1.0", "jose": "6.2.3" } }, "sha512-LG0/oe2AIGTs81wFMJujNDx5tRvrNwHL2gVtS3UXguXOi2qDYmmXGhbKsW0lYmr5WEUSRTO9UZeXaoPVPdt0vg=="],
+
     "@adatechnology/expense-contracts": ["@adatechnology/expense-contracts@0.2.0", "", {}, "sha512-eUSOgm2hu4xO7NsC9FsD/WdiKhzufaf0RjQyGfhJpeDjqwSEE/4k6qQUL0sGtlZsWAS67pnnTSRaVIihHDrCXA=="],
 
     "@adatechnology/expense-module": ["@adatechnology/expense-module@0.2.0", "", { "dependencies": { "@adatechnology/expense-contracts": "0.2.0", "@adatechnology/module-http": "0.4.0", "zod": "^3.24.1" }, "peerDependencies": { "drizzle-orm": ">=0.36.0 <1" } }, "sha512-OF/4JJ0fexvpBmvjH+V4+ZJsLRFEL1T4mJGjs8V+2gGwSlUxKU2nv2anCVLHzX5ME6INRSBtoDkBDfXTFwQjxA=="],
@@ -70,6 +73,8 @@
     "@adatechnology/food99-marketplace-provider": ["@adatechnology/food99-marketplace-provider@0.1.0", "", { "dependencies": { "@adatechnology/marketplace-contracts": "0.1.0" } }, "sha512-M5kLiNtCkkPPMTrbmvTumhHkGPVURrMvJLCZ9Hd1qzUoYxT48m5Pcc2t+jhWMgRLcLkmrJMCxWVEO3Lpkl98BQ=="],
 
     "@adatechnology/ifood-marketplace-provider": ["@adatechnology/ifood-marketplace-provider@0.1.0", "", { "dependencies": { "@adatechnology/marketplace-contracts": "0.1.0" } }, "sha512-zsm2WWfRhgTeM4fblZBncb2niZJKPmG04m8uZCzxDVRz2d3NI7ZAZBogo9Zv0kg3GG5MAGjpsKHpAqZPAEOeTA=="],
+
+    "@adatechnology/keycloak-jwt": ["@adatechnology/keycloak-jwt@0.2.1", "", { "dependencies": { "jose": "6.2.3" } }, "sha512-EliBm9pEyViuGSu2MmfXNn8L9rpy+ifQx73uzi3uEBBIUNgIYHZTVEwtBFkmq4YHoLIeqVPGVTDRHtu2FDslNQ=="],
 
     "@adatechnology/marketplace-contracts": ["@adatechnology/marketplace-contracts@0.1.0", "", {}, "sha512-x1NCtkXYAslgJbmNHSIL5gr3XyjiPCXuB9Cmxx9w9x33d4auqt1G7C55Tm6Pra9+yYLkUR3x4vZSfLiQJ9aByg=="],
 
@@ -102,6 +107,8 @@
     "@adatechnology/scheduling-contracts": ["@adatechnology/scheduling-contracts@0.1.0", "", { "dependencies": { "zod": "^3.24.1" } }, "sha512-gYMuH2RErjv51ZSb/bGwtoSnHxIKSRRjqCVpSUIKwNzjk7EEvqaurDDQ5+phh5BDDsDh19Xl+CF5UzEGOvZPuQ=="],
 
     "@adatechnology/scheduling-module": ["@adatechnology/scheduling-module@0.1.1", "", { "dependencies": { "@adatechnology/module-http": "0.1.1", "@adatechnology/scheduling-contracts": "0.1.0", "zod": "^3.24.1" }, "peerDependencies": { "drizzle-orm": ">=0.36.0 <1" } }, "sha512-Rv6mvXyW/8JKRdPemw3iFdwuZQ534qeANDOm0o87JgEzpQuuoWHJ09FGLMYwjTvU2BRXFCSYfWysnsDavmltQA=="],
+
+    "@adatechnology/secret-envelope": ["@adatechnology/secret-envelope@0.1.0", "", {}, "sha512-opFaXbrisCrqeIqXDjz+KapafRj4g5SfaOIofyrjiuKhSzynm9644lupH0ZrPALnch8Jjp3cSqnXUMOvPAJm2Q=="],
 
     "@adatechnology/stock-contracts": ["@adatechnology/stock-contracts@0.3.0", "", { "dependencies": { "@adatechnology/recipe-contracts": "0.1.0", "zod": "^3.24.1" } }, "sha512-qlcDc4etZXvVE5dG180BhcSzyIXeUgKNwIky3wHs1+/IU5RaDLY4MszoLy6IW9pr4jI3Tzdflrt+p+z2OFDpLw=="],
 
@@ -698,6 +705,10 @@
     "yargs-parser": ["yargs-parser@18.1.3", "", { "dependencies": { "camelcase": "^5.0.0", "decamelize": "^1.2.0" } }, "sha512-o50j0JeToy/4K6OZcaQmW6lyXXKhq7csREXcDwk2omFPJEwUNOVtJKvmDr9EI1fAJZUyZcRF7kxGBWmRXudrCQ=="],
 
     "zod": ["zod@3.25.76", "", {}, "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ=="],
+
+    "@adatechnology/cryptography/jose": ["jose@6.2.3", "", {}, "sha512-YYVDInQKFJfR/xa3ojUTl8c2KoTwiL1R5Wg9YCydwH0x0B9grbzlg5HC7mMjCtUJjbQ/YnGEZIhI5tCgfTb4Hw=="],
+
+    "@adatechnology/keycloak-jwt/jose": ["jose@6.2.3", "", {}, "sha512-YYVDInQKFJfR/xa3ojUTl8c2KoTwiL1R5Wg9YCydwH0x0B9grbzlg5HC7mMjCtUJjbQ/YnGEZIhI5tCgfTb4Hw=="],
 
     "@adatechnology/scheduling-module/@adatechnology/module-http": ["@adatechnology/module-http@0.1.1", "", { "dependencies": { "zod": "^3.24.1" } }, "sha512-eIFa2eqDS3Rred0JG4zCg1sdpEnv9vUmoqBzzhrC9UyQY8txJGE7R0gLLPGB7bAJANEw+lYoQIF47at0GtVZaA=="],
 

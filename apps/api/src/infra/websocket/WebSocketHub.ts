@@ -1,29 +1,16 @@
-import { jwtVerify, type JWTPayload } from 'jose'
+import { accessTokens } from '@/infra/auth/accessToken'
 import type { ServerWebSocket, WebSocketHandler } from 'bun'
 import type { CacheProvider } from '@/shared/providers/CacheProvider'
 import { WS_EVENTS, type WsServerMessage } from './WebSocketEvents'
 
-const JWT_SECRET = new TextEncoder().encode(process.env.JWT_SECRET ?? 'change-me')
 const AUTH_TIMEOUT_MS = 5000
 
-interface AuthPayload extends JWTPayload {
-  sub: string
-  establishmentId: string
-  role: string
-}
 
 export interface WsClientData {
   userId?: string
   establishmentId?: string
   authenticated: boolean
   authTimer?: ReturnType<typeof setTimeout>
-}
-
-function isAuthPayload(p: JWTPayload): p is AuthPayload {
-  return (
-    typeof p.sub === 'string' &&
-    typeof (p as Record<string, unknown>)['establishmentId'] === 'string'
-  )
 }
 
 function buildMessage(type: string, payload?: unknown): string {
@@ -113,8 +100,10 @@ export class WebSocketHub {
     }
 
     try {
-      const { payload } = await jwtVerify(token, JWT_SECRET, { algorithms: ['HS256'] })
-      if (!isAuthPayload(payload)) throw new Error('invalid_payload')
+      const verified = await accessTokens().verify(token)
+      const establishmentId = verified?.claims['establishmentId']
+      if (!verified || typeof establishmentId !== 'string') throw new Error('invalid_payload')
+      const payload = { sub: verified.subject, establishmentId }
 
       if (data.authTimer) clearTimeout(data.authTimer)
 
