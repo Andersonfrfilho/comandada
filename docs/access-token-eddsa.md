@@ -43,6 +43,20 @@ validar EdDSA antes de alguma passar a emitir. Com uma instância só, dá para 
 Loja e nuvem têm sessões separadas (cada servidor emite e valida o próprio token), então cada um pode
 ter a própria chave e migrar no seu tempo.
 
+## Script
+
+`scripts/ops/06-trocar-chave-do-token.sh` faz o passo 2 (ou uma rotação) sem a chave passar pela tela:
+gera o par, grava as variáveis do serviço `api` do projeto `comandada` na Railway, espera o `GET /auth/me` aceitar um token da chave nova
+e confere que o token antigo (HS256 ou a chave anterior) segue aceito. Se um dos dois falhar, as
+variáveis voltam sozinhas. Precisa de `railway`, `curl` e `node`.
+
+```bash
+RAILWAY_ENVIRONMENT=staging bash scripts/ops/06-trocar-chave-do-token.sh
+RAILWAY_ENVIRONMENT=staging bash scripts/ops/06-trocar-chave-do-token.sh --rollback
+```
+
+O ambiente `staging` desse projeto é o que recebe o deploy da `main`. Ambiente com `prod` no nome pede `CONFIRM_PRODUCTION=1`. Outro endereço da api: `API_URL=...`.
+
 ## Rotação
 
 1. Gerar a chave nova.

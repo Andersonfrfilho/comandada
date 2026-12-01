@@ -10,6 +10,7 @@ Rodam no seu computador, a partir da raiz do repositório. Precisam da CLI do Ra
 | 3 | `03-meta-apontar-webhook.sh` | Aponta o webhook do app da Meta para o n8n (é a troca de verdade) |
 | 5 | `05-onde-esta-o-token-antigo.sh` | Varre todos os projetos e ambientes do Railway (produção incluída) e lista quem ainda usa o token antigo. Só lê |
 | 4 | `04-meta-trocar-token.sh` | Grava o token novo depois de revogar o antigo na Meta (passo manual no topo do script) |
+| 6 | `06-trocar-chave-do-token.sh` | Liga ou roda a chave Ed25519 do access token da api, confere token novo e antigo e desfaz sozinho se falhar (`--rollback` desfaz depois). Ver `docs/access-token-eddsa.md` |
 
 ```bash
 bash scripts/ops/01-copiar-whatsapp-do-quickcart.sh
