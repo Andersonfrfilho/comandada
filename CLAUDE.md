@@ -260,6 +260,14 @@ aparece na fila da cozinha 40 min (retirada) ou 60 min (entrega) antes da hora m
 Código em `apps/api/src/modules/bot/`. Preço vem do catálogo, nunca do payload; o pagamento vem em
 partes (`payments`: divisão por pessoa, misto cartão + dinheiro, troco por parte).
 
+## Access token (EdDSA)
+
+O access token do painel, do garçom e do WebSocket é emitido e validado só em `apps/api/src/infra/auth/accessToken.ts`
+(`accessTokens().sign/verify`, `@adatechnology/cryptography`); nada mais importa `jose` para isso. Sem
+`TOKEN_SIGNING_PRIVATE_KEY` segue HS256 com `JWT_SECRET`; com ela emite EdDSA (Ed25519, com `kid`) e aceita o HS256 antigo
+até `TOKEN_ACCEPT_LEGACY_HS256=false`. Em produção não existe mais o segredo padrão `change-me`. Passos e rotação em
+`docs/access-token-eddsa.md`.
+
 ## Pagamento pelo WhatsApp (Mercado Pago)
 
 Cada restaurante liga a própria conta em **Configurações → Pagamentos** (access token + assinatura secreta do

@@ -1,4 +1,4 @@
-import { SignJWT } from 'jose'
+import { accessTokens } from '@/infra/auth/accessToken'
 import { createHash, randomBytes } from 'crypto'
 import type { UserRepository } from '../../domain/repositories/UserRepository'
 import type { CacheProvider } from '@/shared/providers/CacheProvider'
@@ -9,9 +9,6 @@ import {
 import { MessagesConstants } from '@/shared/constants/MessagesConstants'
 import argon2 from 'argon2'
 
-const JWT_SECRET = new TextEncoder().encode(process.env.JWT_SECRET ?? 'change-me')
-const JWT_REFRESH_SECRET = new TextEncoder().encode(process.env.JWT_REFRESH_SECRET ?? 'change-refresh')
-const ACCESS_TOKEN_TTL = '15m'
 const REFRESH_TOKEN_TTL_SECONDS = 60 * 60 * 24 * 7 // 7 days
 const MAX_FAILED_ATTEMPTS = 5
 const LOCK_DURATION_SECONDS = 60 * 15 // 15 minutes
@@ -83,18 +80,16 @@ export class LoginUseCase {
 
     const permissions = userWithRole.role.permissions
 
-    const accessToken = await new SignJWT({
-      establishmentId: user.establishmentId,
-      email: user.email,
-      name: user.name,
-      role: userWithRole.role.name,
-      permissions,
+    const accessToken = await accessTokens().sign({
+      subject: user.id,
+      claims: {
+        establishmentId: user.establishmentId,
+        email: user.email,
+        name: user.name,
+        role: userWithRole.role.name,
+        permissions,
+      },
     })
-      .setProtectedHeader({ alg: 'HS256' })
-      .setSubject(user.id)
-      .setIssuedAt()
-      .setExpirationTime(ACCESS_TOKEN_TTL)
-      .sign(JWT_SECRET)
 
     // Refresh token: random opaque token, stored as SHA-256 hash in Redis
     const familyId = randomBytes(16).toString('hex')

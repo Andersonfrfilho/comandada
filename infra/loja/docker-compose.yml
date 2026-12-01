@@ -56,6 +56,11 @@ services:
       REDIS_URL: redis://redis:6379
       JWT_SECRET: ${JWT_SECRET}
       JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
+      # Access token em EdDSA (docs/access-token-eddsa.md). Vazias = HS256 com JWT_SECRET, como antes.
+      TOKEN_SIGNING_PRIVATE_KEY: ${TOKEN_SIGNING_PRIVATE_KEY:-}
+      TOKEN_SIGNING_KEY_ID: ${TOKEN_SIGNING_KEY_ID:-}
+      TOKEN_SIGNING_ALGORITHM: ${TOKEN_SIGNING_ALGORITHM:-}
+      TOKEN_ACCEPT_LEGACY_HS256: ${TOKEN_ACCEPT_LEGACY_HS256:-}
       APP_SECRET: ${APP_SECRET}
       N8N_INTERNAL_API_TOKEN: ${N8N_INTERNAL_API_TOKEN}
       # O painel chega pela mesma origem (nginx), então CORS só importa para acesso direto à porta 3333.
