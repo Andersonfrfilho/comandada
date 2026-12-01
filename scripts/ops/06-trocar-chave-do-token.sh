@@ -27,9 +27,12 @@ case "$RAILWAY_ENVIRONMENT" in
   *prod*) [ "${CONFIRM_PRODUCTION:-}" = "1" ] || die "Produção pede CONFIRM_PRODUCTION=1." ;;
 esac
 
-workdir="$(railway_workdir "$COMANDADA_PROJECT_ID")"
+# A api que o painel usa mora no projeto "comandada" (serviço "api", ambiente "staging", deploy da main),
+# não nos serviços comandada-* do quickcart que os outros scripts daqui apontam.
+PROJECT_ID="${COMANDADA_RAILWAY_PROJECT_ID:-1e8dbe73-dddb-44b7-ac22-458c0dd01cee}"
+service="${COMANDADA_RAILWAY_API_SERVICE:-api}"
+workdir="$(railway_workdir "$PROJECT_ID")"
 trap 'rm -rf "$workdir"' EXIT
-service="$COMANDADA_API_SERVICE"
 
 # Lê as variáveis uma vez, sem imprimir. `variable NOME` devolve o valor (vazio se não existe).
 VARIABLES_KV="$(railway_read_variables "$workdir" "$service")"

@@ -46,7 +46,7 @@ ter a própria chave e migrar no seu tempo.
 ## Script
 
 `scripts/ops/06-trocar-chave-do-token.sh` faz o passo 2 (ou uma rotação) sem a chave passar pela tela:
-gera o par, grava as variáveis da `comandada-api`, espera o `GET /auth/me` aceitar um token da chave nova
+gera o par, grava as variáveis do serviço `api` do projeto `comandada` na Railway, espera o `GET /auth/me` aceitar um token da chave nova
 e confere que o token antigo (HS256 ou a chave anterior) segue aceito. Se um dos dois falhar, as
 variáveis voltam sozinhas. Precisa de `railway`, `curl` e `node`.
 
@@ -55,7 +55,7 @@ RAILWAY_ENVIRONMENT=staging bash scripts/ops/06-trocar-chave-do-token.sh
 RAILWAY_ENVIRONMENT=staging bash scripts/ops/06-trocar-chave-do-token.sh --rollback
 ```
 
-Ambiente com `prod` no nome pede `CONFIRM_PRODUCTION=1`. Outro endereço da api: `API_URL=...`.
+O ambiente `staging` desse projeto é o que recebe o deploy da `main`. Ambiente com `prod` no nome pede `CONFIRM_PRODUCTION=1`. Outro endereço da api: `API_URL=...`.
 
 ## Rotação
 
